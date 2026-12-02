@@ -1,9 +1,9 @@
 {
-  "lastUpdated": "2026-12-01T14:48:54.662Z",
+  "lastUpdated": "2026-12-02T12:52:56.055Z",
   "enabled": true,
   "pageId": "55401829691",
   "photosPerYear": 200,
-  "totalOnFacebook": 7602,
+  "totalOnFacebook": 7604,
   "years": [
     "2026",
     "2025",
@@ -29,11 +29,29 @@
       "id": "482830940516078",
       "name": "Preneseno s mobitela",
       "createdAt": "2022-08-31T22:19:54+0000",
-      "updatedAt": "2026-11-23T16:38:52+0000",
+      "updatedAt": "2026-12-01T17:13:18+0000",
       "permalink": "https://www.facebook.com/album.php?fbid=482830940516078&id=1551452460320582&aid=1073741828",
       "cover": "/images/facebook-albums/482830940516078/cover.jpg",
-      "count": 4673,
+      "count": 4675,
       "photos": [
+        {
+          "id": "1783018550497304",
+          "src": "/images/facebook-albums/482830940516078/1783018550497304.jpg",
+          "thumb": "/images/facebook-albums/482830940516078/1783018550497304.webp",
+          "width": 500,
+          "height": 667,
+          "caption": "",
+          "createdAt": "2026-12-01T17:13:18+0000"
+        },
+        {
+          "id": "1783018467163979",
+          "src": "/images/facebook-albums/482830940516078/1783018467163979.jpg",
+          "thumb": "/images/facebook-albums/482830940516078/1783018467163979.webp",
+          "width": 500,
+          "height": 667,
+          "caption": "",
+          "createdAt": "2026-12-01T17:13:18+0000"
+        },
         {
           "id": "1773090171490142",
           "src": "/images/facebook-albums/482830940516078/1773090171490142.jpg",
@@ -2105,18 +2123,18 @@
           "createdAt": "2026-02-08T15:09:10+0000"
         },
         {
-          "id": "1482794627186366",
-          "src": "/images/facebook-albums/482830940516078/1482794627186366.jpg",
-          "thumb": "/images/facebook-albums/482830940516078/1482794627186366.webp",
+          "id": "1482794610519701",
+          "src": "/images/facebook-albums/482830940516078/1482794610519701.jpg",
+          "thumb": "/images/facebook-albums/482830940516078/1482794610519701.webp",
           "width": 500,
           "height": 375,
           "caption": "",
           "createdAt": "2026-02-08T15:09:10+0000"
         },
         {
-          "id": "1482794610519701",
-          "src": "/images/facebook-albums/482830940516078/1482794610519701.jpg",
-          "thumb": "/images/facebook-albums/482830940516078/1482794610519701.webp",
+          "id": "1482794627186366",
+          "src": "/images/facebook-albums/482830940516078/1482794627186366.jpg",
+          "thumb": "/images/facebook-albums/482830940516078/1482794627186366.webp",
           "width": 500,
           "height": 375,
           "caption": "",
@@ -14435,18 +14453,18 @@
           "createdAt": "2019-06-17T13:39:30+0000"
         },
         {
-          "id": "10158475315744692",
-          "src": "/images/facebook-albums/482830940516078/10158475315744692.jpg",
-          "thumb": "/images/facebook-albums/482830940516078/10158475315744692.webp",
+          "id": "10158475315934692",
+          "src": "/images/facebook-albums/482830940516078/10158475315934692.jpg",
+          "thumb": "/images/facebook-albums/482830940516078/10158475315934692.webp",
           "width": 500,
           "height": 375,
           "caption": "",
           "createdAt": "2019-06-17T13:39:30+0000"
         },
         {
-          "id": "10158475315934692",
-          "src": "/images/facebook-albums/482830940516078/10158475315934692.jpg",
-          "thumb": "/images/facebook-albums/482830940516078/10158475315934692.webp",
+          "id": "10158475315744692",
+          "src": "/images/facebook-albums/482830940516078/10158475315744692.jpg",
+          "thumb": "/images/facebook-albums/482830940516078/10158475315744692.webp",
           "width": 500,
           "height": 375,
           "caption": "",
@@ -14480,20 +14498,20 @@
           "createdAt": "2019-06-17T13:39:30+0000"
         },
         {
-          "id": "10158475314874692",
-          "src": "/images/facebook-albums/482830940516078/10158475314874692.jpg",
-          "thumb": "/images/facebook-albums/482830940516078/10158475314874692.webp",
-          "width": 500,
-          "height": 375,
-          "caption": "",
-          "createdAt": "2019-06-17T13:39:30+0000"
-        },
-        {
           "id": "10158475314764692",
           "src": "/images/facebook-albums/482830940516078/10158475314764692.jpg",
           "thumb": "/images/facebook-albums/482830940516078/10158475314764692.webp",
           "width": 500,
           "height": 667,
+          "caption": "",
+          "createdAt": "2019-06-17T13:39:30+0000"
+        },
+        {
+          "id": "10158475314874692",
+          "src": "/images/facebook-albums/482830940516078/10158475314874692.jpg",
+          "thumb": "/images/facebook-albums/482830940516078/10158475314874692.webp",
+          "width": 500,
+          "height": 375,
           "caption": "",
           "createdAt": "2019-06-17T13:39:30+0000"
         },
@@ -26837,21 +26855,21 @@
           "createdAt": "2016-07-14T21:43:32+0000"
         },
         {
-          "id": "10154946300974692",
-          "src": "/images/facebook-albums/10154946300909692/10154946300974692.jpg",
-          "thumb": "/images/facebook-albums/10154946300909692/10154946300974692.webp",
-          "width": 500,
-          "height": 740,
-          "caption": "Seniori 1. str.",
-          "createdAt": "2016-07-14T21:41:14+0000"
-        },
-        {
           "id": "10154946300969692",
           "src": "/images/facebook-albums/10154946300909692/10154946300969692.jpg",
           "thumb": "/images/facebook-albums/10154946300909692/10154946300969692.webp",
           "width": 500,
           "height": 723,
           "caption": "Seniori 2. str.",
+          "createdAt": "2016-07-14T21:41:14+0000"
+        },
+        {
+          "id": "10154946300974692",
+          "src": "/images/facebook-albums/10154946300909692/10154946300974692.jpg",
+          "thumb": "/images/facebook-albums/10154946300909692/10154946300974692.webp",
+          "width": 500,
+          "height": 740,
+          "caption": "Seniori 1. str.",
           "createdAt": "2016-07-14T21:41:14+0000"
         },
         {
