@@ -1,8 +1,22 @@
 {
-  "lastUpdated": "2026-12-02T12:50:50.824Z",
+  "lastUpdated": "2026-12-09T09:58:23.938Z",
   "enabled": true,
   "pageId": "55401829691",
   "posts": [
+    {
+      "id": "55401829691_1792516896214136",
+      "message": "",
+      "createdAt": "2026-12-09T08:45:54+0000",
+      "permalink": "https://www.facebook.com/1551452460320582/posts/1792516896214136",
+      "images": [
+        {
+          "src": "/images/facebook/55401829691_1792516896214136.jpg",
+          "thumb": "/images/facebook/55401829691_1792516896214136.webp",
+          "width": 700,
+          "height": 875
+        }
+      ]
+    },
     {
       "id": "55401829691_1783018610497298",
       "message": "Obavijest umirovljenicima.",
@@ -366,32 +380,6 @@
           "thumb": "/images/facebook/55401829691_1708185177980642.webp",
           "width": 700,
           "height": 990
-        }
-      ]
-    },
-    {
-      "id": "55401829691_1706370468162113",
-      "message": "Ovo prilikom zahvala firmi Barić dizajn na donaciji stalka za loptu. I veliko hvala na svim dosadašnjim donacijama.",
-      "createdAt": "2026-09-27T18:02:34+0000",
-      "permalink": "https://www.facebook.com/1551452460320582/posts/1706370468162113",
-      "images": [
-        {
-          "src": "/images/facebook/55401829691_1706370468162113_0.jpg",
-          "thumb": "/images/facebook/55401829691_1706370468162113_0.webp",
-          "width": 700,
-          "height": 933
-        },
-        {
-          "src": "/images/facebook/55401829691_1706370468162113_1.jpg",
-          "thumb": "/images/facebook/55401829691_1706370468162113_1.webp",
-          "width": 700,
-          "height": 933
-        },
-        {
-          "src": "/images/facebook/55401829691_1706370468162113_2.jpg",
-          "thumb": "/images/facebook/55401829691_1706370468162113_2.webp",
-          "width": 700,
-          "height": 933
         }
       ]
     }
