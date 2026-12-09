@@ -88,6 +88,24 @@ const SKIP_NAMES = new Set([
 
 // ───────── Helpers ─────────────────────────────────────────────
 
+/**
+ * FB id-evi su brojevi kao stringovi; veći id = kasnije uploadano.
+ * Uspoređuje ih silazno bez gubitka preciznosti (ne kroz Number).
+ */
+function compareIdDesc(a = "", b = "") {
+  return b.length - a.length || b.localeCompare(a);
+}
+
+/**
+ * Najnovije prvo, a fotke s istim `createdAt` (cijeli album uploadan u istoj
+ * sekundi) po id-u. Bez toga je redoslijed ovisio o tome kojim redom FB vrati
+ * fotke i kojim redom završe paralelne provjere, pa se JSON mijenjao na svakom
+ * prolazu i CI je commitao i deployao bez stvarne promjene.
+ */
+function newestFirst(x, y) {
+  return (y.createdAt || "").localeCompare(x.createdAt || "") || compareIdDesc(x.id, y.id);
+}
+
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function exists(p) {
@@ -383,7 +401,7 @@ async function main() {
   }
 
   // ── 3. Sortiraj po datumu silazno i primijeni kvotu po godini ─
-  allPhotos.sort((x, y) => (y.createdAt || "").localeCompare(x.createdAt || ""));
+  allPhotos.sort(newestFirst);
 
   const perYear = new Map();
   const selected = [];
@@ -408,9 +426,7 @@ async function main() {
     if (await exists(file)) extras.push(p);
   });
 
-  const toKeep = [...selected, ...extras].sort((x, y) =>
-    (y.createdAt || "").localeCompare(x.createdAt || ""),
-  );
+  const toKeep = [...selected, ...extras].sort(newestFirst);
 
   console.log(
     `[fb-albums] ukupno ${allPhotos.length} fotki na FB-u · ` +
@@ -491,7 +507,10 @@ async function main() {
     });
   }
 
-  albums.sort((x, y) => (y.updatedAt || "").localeCompare(x.updatedAt || ""));
+  albums.sort(
+    (x, y) =>
+      (y.updatedAt || "").localeCompare(x.updatedAt || "") || compareIdDesc(x.id, y.id),
+  );
 
   const totalPhotos = albums.reduce((s, a) => s + a.photos.length, 0);
   if (totalPhotos === 0) {
