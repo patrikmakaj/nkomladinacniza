@@ -8,7 +8,11 @@
  * public/images/advent/, pa datum, program i rok ovdje.
  *
  * Plakat je napravljen izvan stranice (1080×1350 i story 1080×1920); u
- * kartici je umanjen WebP, a klik i gumbi vode na originale.
+ * kartici je WebP (480 ili 1080 px, po širini), a klik i gumbi vode na originale.
+ *
+ * Na mobitelu je kartica samo plakat preko cijele širine i dva gumba — uz
+ * uski stupac teksta pored plakata izgledala je čudno. Sav tekst je na plakatu
+ * (i u alt opisu); od `sm` naviše plakat je lijevo, a program desno.
  */
 import { url } from "../lib/url";
 
@@ -17,6 +21,7 @@ const UNTIL = "2026-12-19T22:00:00Z"; // 19.12. u 23:00 po Zagrebu
 const PLAKAT = "/images/advent/4-advent-plakat.jpg";
 const STORY = "/images/advent/4-advent-story.jpg";
 const THUMB = "/images/advent/4-advent-plakat-480.webp";
+const VELIKI = "/images/advent/4-advent-plakat-1080.webp";
 
 const program = [
   { icon: "🎭", text: "Priredba školske djece" },
@@ -36,31 +41,33 @@ const prikazi = Date.now() < untilMs;
       data-until={untilMs}
       class="bg-white shadow-xl rounded-xl overflow-hidden border border-club-border"
     >
-      <div class="bg-gradient-to-r from-club-primary-deep to-club-primary text-white px-5 py-3 flex items-center justify-between gap-3">
+      <div class="bg-gradient-to-r from-club-primary-deep to-club-primary text-white px-5 py-3 hidden sm:flex items-center justify-between gap-3">
         <span class="font-display uppercase tracking-wider text-sm font-bold">Advent u Nizi</span>
         <span class="text-xs font-display uppercase tracking-widest opacity-90 text-right">
           DŠA Niza · NK Omladinac Niza
         </span>
       </div>
 
-      <div class="grid grid-cols-[110px_1fr] sm:grid-cols-[200px_1fr] md:grid-cols-[230px_1fr]">
+      <div class="grid sm:grid-cols-[200px_1fr] md:grid-cols-[230px_1fr]">
         <a
           href={url(PLAKAT)}
           target="_blank"
           rel="noopener"
-          class="block self-start sm:self-stretch bg-club-primary-deep"
+          class="block sm:self-stretch bg-club-primary-deep"
           data-umami-event="Advent plakat"
         >
           <img
             src={url(THUMB)}
+            srcset={`${url(THUMB)} 480w, ${url(VELIKI)} 1080w`}
+            sizes="(min-width: 768px) 230px, (min-width: 640px) 200px, 100vw"
             width="480"
             height="600"
-            alt="Plakat: 4. advent u Nizi, subota 19. prosinca 2026. od 18:00, Društveni dom Niza"
+            alt="Plakat: 4. advent u Nizi, subota 19. prosinca 2026. od 18:00, Društveni dom Niza. Program: priredba školske djece, dolazak Djeda Božićnjaka, podjela božićnih poklona, blagdansko druženje uz gastro ponudu i blagdansku glazbu."
             class="w-full h-auto sm:h-full object-cover object-top"
           />
         </a>
 
-        <div class="p-4 sm:p-5 md:p-6 flex flex-col justify-center min-w-0">
+        <div class="p-5 md:p-6 hidden sm:flex flex-col justify-center min-w-0">
           <p class="text-[11px] uppercase tracking-widest text-club-accent-dark font-display font-bold">
             Pozivamo Vas na
           </p>
@@ -102,6 +109,27 @@ const prikazi = Date.now() < untilMs;
             </a>
           </div>
         </div>
+      </div>
+
+      <div class="sm:hidden grid grid-cols-2 divide-x divide-club-border border-t border-club-border text-xs font-display uppercase tracking-widest text-center">
+        <a
+          href={url(PLAKAT)}
+          download
+          class="py-3 text-club-primary"
+          data-umami-event="Advent preuzmi"
+          data-umami-event-format="plakat"
+        >
+          Preuzmi plakat ↓
+        </a>
+        <a
+          href={url(STORY)}
+          download
+          class="py-3 text-club-primary"
+          data-umami-event="Advent preuzmi"
+          data-umami-event-format="story"
+        >
+          Story ↓
+        </a>
       </div>
     </article>
   )
