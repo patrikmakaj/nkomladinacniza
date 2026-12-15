@@ -417,6 +417,8 @@ src/
 │                              # RecentResults (+ traka forme), PlayerCard, StaffCard,
 │                              # MatchLineup, MatchEventsList, StatRanking, FacebookPost,
 │                              # LatestPostBlock, InstallPrompt, Logo, SchemaSportsTeam
+│                              # AdventCard (privremena obavijest iznad sljedeće utakmice;
+│                              # sama nestane nakon datuma `UNTIL`)
 ├── lib/                       # url.ts · matches.ts · croatian.ts · facebook.ts · images.ts
 │                              # venue.ts (igralište, Google Maps, mjesto za prognozu) · ics.ts
 │                              # schema.ts · og.ts · match-posts.ts · seasons.ts · poster.ts

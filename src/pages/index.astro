@@ -11,6 +11,7 @@ import RecentResults from "../components/RecentResults.astro";
 import LatestPostBlock from "../components/LatestPostBlock.astro";
 import SchemaSportsTeam from "../components/SchemaSportsTeam.astro";
 import TurnirBanner from "../components/TurnirBanner.astro";
+import AdventCard from "../components/AdventCard.astro";
 import pikado from "../data/pikado.json";
 import pikadoConfig from "../config/pikado.json";
 import hns from "../data/hns.json";
@@ -162,6 +163,8 @@ function alsoToday(item: HeroItem): string | null {
       u "Zadnjim rezultatima" niže, pa nema svoju karticu.
       Na dan utakmice ostaju vidljive: usporedba forme nije u banneru. */}
   <section class="container-narrow -mt-12 md:-mt-20 relative z-10 space-y-3">
+    {/* Privremena obavijest (advent) — sama nestane nakon događaja. */}
+    <AdventCard />
     <NextMatchCard
       match={nextMatch}
       table={table}
