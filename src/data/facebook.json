@@ -1,8 +1,22 @@
 {
-  "lastUpdated": "2026-12-09T09:58:23.938Z",
+  "lastUpdated": "2026-12-26T18:37:39.617Z",
   "enabled": true,
   "pageId": "55401829691",
   "posts": [
+    {
+      "id": "55401829691_1813722217426937",
+      "message": "",
+      "createdAt": "2026-12-26T14:57:25+0000",
+      "permalink": "https://www.facebook.com/1551452460320582/posts/1813722217426937",
+      "images": [
+        {
+          "src": "/images/facebook/55401829691_1813722217426937.jpg",
+          "thumb": "/images/facebook/55401829691_1813722217426937.webp",
+          "width": 700,
+          "height": 875
+        }
+      ]
+    },
     {
       "id": "55401829691_1792516896214136",
       "message": "",
@@ -366,20 +380,6 @@
           "thumb": "/images/facebook/55401829691_1711029791029514.webp",
           "width": 700,
           "height": 875
-        }
-      ]
-    },
-    {
-      "id": "55401829691_1708185177980642",
-      "message": "",
-      "createdAt": "2026-09-29T08:06:51+0000",
-      "permalink": "https://www.facebook.com/1551452460320582/posts/1708185177980642",
-      "images": [
-        {
-          "src": "/images/facebook/55401829691_1708185177980642.jpg",
-          "thumb": "/images/facebook/55401829691_1708185177980642.webp",
-          "width": 700,
-          "height": 990
         }
       ]
     }
