@@ -1,9 +1,9 @@
 {
-  "lastUpdated": "2026-12-09T10:05:24.581Z",
+  "lastUpdated": "2026-12-27T16:28:55.951Z",
   "enabled": true,
   "pageId": "55401829691",
   "photosPerYear": 200,
-  "totalOnFacebook": 7605,
+  "totalOnFacebook": 7607,
   "years": [
     "2026",
     "2025",
@@ -29,11 +29,29 @@
       "id": "482830940516078",
       "name": "Preneseno s mobitela",
       "createdAt": "2022-08-31T22:19:54+0000",
-      "updatedAt": "2026-12-09T08:45:54+0000",
+      "updatedAt": "2026-12-27T14:52:35+0000",
       "permalink": "https://www.facebook.com/album.php?fbid=482830940516078&id=1551452460320582&aid=1073741828",
       "cover": "/images/facebook-albums/482830940516078/cover.jpg",
-      "count": 4676,
+      "count": 4678,
       "photos": [
+        {
+          "id": "1814802143985611",
+          "src": "/images/facebook-albums/482830940516078/1814802143985611.jpg",
+          "thumb": "/images/facebook-albums/482830940516078/1814802143985611.webp",
+          "width": 500,
+          "height": 667,
+          "caption": "",
+          "createdAt": "2026-12-27T14:52:35+0000"
+        },
+        {
+          "id": "1814802107318948",
+          "src": "/images/facebook-albums/482830940516078/1814802107318948.jpg",
+          "thumb": "/images/facebook-albums/482830940516078/1814802107318948.webp",
+          "width": 500,
+          "height": 667,
+          "caption": "",
+          "createdAt": "2026-12-27T14:52:35+0000"
+        },
         {
           "id": "1792511949547964",
           "src": "/images/facebook-albums/482830940516078/1792511949547964.jpg",
