@@ -66,12 +66,16 @@ export function parse(json: any, sport: Sport) {
     const pts: any[] = a.points_by_participant ?? [];
     // Pikado: zbroj setova = legovi. Nogomet: prvi set je utakmica, drugi penali.
     const sets = (i: number): number[] => (Array.isArray(pts[i]?.scores) ? pts[i].scores.map((v: unknown) => Number(v) || 0) : []);
+    // Penali su drugi set samo kad je prvi neriješen (`2-2,5-4`). Više setova
+    // bez neriješenog prvog = više utakmica (npr. finale na dvije), pa se zbraja.
+    const s0 = sets(0), s1 = sets(1);
+    const byPens = sport === "football" && s0.length > 1 && s1.length > 1 && s0[0] === s1[0];
     const legs = (i: number) => {
       const s = sets(i);
       if (!s.length) return null;
-      return sport === "football" ? s[0] : s.reduce((n, v) => n + v, 0);
+      return byPens ? s[0] : s.reduce((n, v) => n + v, 0);
     };
-    const pens = (i: number) => (sport === "football" && sets(i).length > 1 ? sets(i)[1] : null);
+    const pens = (i: number) => (byPens ? sets(i)[1] : null);
     const pid = (i: number) => (pts[i]?.participant_id != null ? byId.get(String(pts[i].participant_id))?.id ?? null : null);
     matches.push({
       id: String(x.id),
