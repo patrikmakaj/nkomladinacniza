@@ -2,15 +2,17 @@
 /**
  * Božićni turnir u EA FC 27 (1 na 1) — DŠA Niza, Društveni dom u Nizi.
  *
- * Kao i pikado, vodi se na Challongeu: stranica ugrađuje njihov iframe, a TV
- * prikaz je /turnir/eafc/tv (ChallongeTv). Prijave su na licu mjesta, pa nema
+ * Kao i pikado, vodi se na Challongeu, ali bez njihovog iframea: skupine,
+ * utakmice i eliminaciju crta ChallongeLive (isti podaci i poredak kao TV
+ * prikaz /turnir/eafc/tv, ChallongeTv). Prijave su na licu mjesta, pa nema
  * scrapera ni popisa prijavljenih. Koji turnir i je li aktivan:
  * src/config/eafc.json.
  *
- * Bodovanje u skupinama (3 / 2 / 1 / 0 s penalima) Challonge ne zna — službena
- * tablica je ona na TV prikazu; Challongeova u iframeu može se razlikovati.
+ * Bodovanje u skupinama (3 / 2 / 1 / 0 s penalima) Challonge ne zna, zato
+ * tablicu računamo sami (lib/challonge.ts).
  */
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ChallongeLive from "../../components/ChallongeLive.astro";
 import { url } from "../../lib/url";
 import config from "../../config/eafc.json";
 
@@ -22,7 +24,6 @@ const CONSOLES = 2;
 
 const slug = config.tournament;
 const challongeUrl = `https://challonge.com/${slug}`;
-const moduleUrl = `${challongeUrl}/module?show_standings=1`;
 
 const tz = "Europe/Zagreb";
 const startsAt = new Date(config.startsAt);
@@ -33,8 +34,6 @@ const shortDate = startsAt.toLocaleDateString("hr-HR", { day: "numeric", month: 
 
 const shareText = `${TITLE} — DŠA Niza, ${shortDate} u ${timeLabel}, ${VENUE}. 1 na 1, kotizacija ${FEE} €. Raspored i rezultati:`;
 
-const card = "bg-white rounded-lg shadow-md border border-[#C9D4E8] overflow-hidden";
-const cardHead = "px-5 py-3 text-white font-display uppercase tracking-wider text-sm flex flex-wrap items-center justify-between gap-2";
 const fact = "bg-white rounded-lg shadow-md border border-[#C9D4E8] p-4 text-center";
 const factLabel = "text-[11px] font-display uppercase tracking-wider text-[#64748B]";
 const factValue = "font-display font-bold text-xl md:text-2xl text-[#10275c]";
@@ -114,33 +113,21 @@ const heroBtn =
       </div>
     </div>
 
-    <!-- SKUPINE I ELIMINACIJA (Challonge) -->
-    <section id="raspored" class:list={[card, "scroll-mt-24"]}>
-      <div class={cardHead} style="background:#10275c">
-        <span>Skupine, raspored i rezultati</span>
-        <button
-          id="eafc-refresh"
-          type="button"
-          class="text-xs font-display uppercase tracking-wider px-3 py-1.5 rounded bg-[#F6C500] text-[#10275c] font-bold hover:brightness-110 transition"
-          >Osvježi</button
-        >
-      </div>
-      <p class="px-5 pt-4 text-sm text-[#64748B]">
-        Skupine i raspored pojavljuju se nakon ždrijeba, kad se u {timeLabel} zatvore prijave. Poredak u skupinama
-        ovdje broji samo pobjede; službena tablica s bodovima (pobjeda 3, na penale 2 / 1) je na ekranu u domu.
-      </p>
-      <iframe
-        id="eafc-frame"
-        src={moduleUrl}
-        title={`${TITLE} — skupine i eliminacija`}
-        loading="lazy"
-        class="block w-full border-0"
-        style="height:min(1100px,85vh);min-height:600px"></iframe>
-      <p class="px-5 py-3 text-sm text-[#64748B] border-t border-[#C9D4E8]">
-        Ne vidi se dobro na mobitelu?{" "}
-        <a href={challongeUrl} class="text-[#1e4fa0] underline" target="_blank" rel="noopener">
-          Otvori turnir na Challongeu
-        </a>
+    <!-- SKUPINE I ELIMINACIJA — uživo s Challongea, s našim bodovanjem -->
+    <section id="raspored" class="scroll-mt-24">
+      <ChallongeLive
+        slug={slug}
+        tvApi={config.tvApi?.trim() ?? ""}
+        sport="football"
+        unit={["igrač", "igrača", "igrača"]}
+        unitHead="Igrač"
+        fee={FEE}
+        pendingText={`Skupine i raspored pojavljuju se nakon ždrijeba, kad se u ${timeLabel} zatvore prijave.`}
+      />
+      <p class="text-xs text-[#64748B] mt-3">
+        Rezultati se upisuju na Challongeu.{" "}
+        <a href={challongeUrl} class="text-[#1e4fa0] underline" target="_blank" rel="noopener">Otvori turnir na Challongeu</a>
+        {" "}(tamo tablica skupina broji samo pobjede; službena je ova).
       </p>
     </section>
 
@@ -206,15 +193,6 @@ const heroBtn =
 
 <script>
   function setup() {
-    // Challongeov iframe se sam ne osvježava — gumb ga ponovo učita.
-    const refresh = document.getElementById("eafc-refresh");
-    const frame = document.getElementById("eafc-frame") as HTMLIFrameElement | null;
-    if (refresh && frame) {
-      refresh.addEventListener("click", () => {
-        frame.src = frame.src;
-      });
-    }
-
     // Podijeli: izbornik dijeljenja na mobitelu, inače kopiraj link.
     const share = document.getElementById("eafc-share");
     const label = document.getElementById("eafc-share-text");

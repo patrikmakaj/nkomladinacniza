@@ -18,8 +18,10 @@
  * popisa u varijabli TOURNAMENT (više njih odvojeno zarezom, npr.
  * `dsanizapikadoturnir2026,eafc2027dsanizabozic`). Bez `?t=` ili s turnirom
  * koji nije na popisu vraća prvi s popisa — Worker se ne može koristiti za
- * čitanje tuđih turnira. Odgovor se drži 45 s u cacheu, pa ni više otvorenih
- * TV-a ne troši više od ~80 zahtjeva na sat (limit aplikacije: 500 mjesečno).
+ * čitanje tuđih turnira. Odgovor se drži 60 s u cacheu (5 min prije ždrijeba i
+ * nakon kraja), pa ni TV i svi mobiteli zajedno ne troše više od ~60 zahtjeva
+ * na sat (limit aplikacije: 500 mjesečno). Kad Challonge ne odgovori, vraća
+ * se zadnja dobra kopija.
  */
 
 let token = null;
@@ -60,6 +62,7 @@ export default {
     if (!slug) return new Response(JSON.stringify({ error: "TOURNAMENT nije postavljen" }), { status: 500, headers: { ...CORS, "Content-Type": "application/json" } });
     const cache = caches.default;
     const key = new Request(`https://pikado-tv.cache/${encodeURIComponent(slug)}`);
+    const stale = new Request(`https://pikado-tv.cache/stale/${encodeURIComponent(slug)}`);
     const hit = await cache.match(key);
     if (hit) return new Response(hit.body, { headers: { ...CORS, "Content-Type": "application/json", "X-Cache": "hit" } });
 
@@ -78,10 +81,25 @@ export default {
       );
       if (res.status === 401) token = null;
       const body = await res.text();
-      if (!res.ok) return new Response(body, { status: res.status, headers: { ...CORS, "Content-Type": "application/json" } });
-      ctx.waitUntil(cache.put(key, new Response(body, { headers: { "Cache-Control": "max-age=45" } })));
+      if (!res.ok) {
+        const old = await cache.match(stale);
+        if (old) return new Response(old.body, { headers: { ...CORS, "Content-Type": "application/json", "X-Cache": "stale" } });
+        return new Response(body, { status: res.status, headers: { ...CORS, "Content-Type": "application/json" } });
+      }
+      // Dok turnir traje 60 s; prije ždrijeba i nakon kraja 5 min — tada se
+      // ništa ne mijenja, a stranicu na mobitelu gleda više ljudi odjednom.
+      let ttl = 60;
+      try {
+        const state = JSON.parse(body)?.data?.attributes?.state;
+        if (state === "pending" || state === "complete") ttl = 300;
+      } catch {}
+      ctx.waitUntil(cache.put(key, new Response(body, { headers: { "Cache-Control": `max-age=${ttl}` } })));
+      // Zadnja dobra kopija za slučaj da Challonge ne odgovara ili je limit potrošen.
+      ctx.waitUntil(cache.put(stale, new Response(body, { headers: { "Cache-Control": "max-age=86400" } })));
       return new Response(body, { headers: { ...CORS, "Content-Type": "application/json", "X-Cache": "miss" } });
     } catch (err) {
+      const old = await cache.match(stale);
+      if (old) return new Response(old.body, { headers: { ...CORS, "Content-Type": "application/json", "X-Cache": "stale" } });
       return new Response(JSON.stringify({ error: String(err?.message ?? err) }), {
         status: 502,
         headers: { ...CORS, "Content-Type": "application/json" },

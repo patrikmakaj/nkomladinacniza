@@ -516,8 +516,10 @@ korisničkog imena iz prijave. Lokalno: Node `fetch` ne čita `HTTPS_PROXY`,
 pa u sandboxu treba `NODE_USE_ENV_PROXY=1`.
 
 **EA FC turnir (`pages/turnir/eafc.astro`)** ide istim putem kao pikado, ali
-bez scrapera: prijave su na licu mjesta, pa stranica ima samo Challonge iframe
-i pravila. Prekidač, turnir i vrijeme početka su u `src/config/eafc.json`
+bez scrapera i bez Challongeovog iframea: skupine, utakmice i eliminaciju crta
+`components/ChallongeLive.astro` uživo preko istog Workera (osvježava se
+svakih 60 s dok je kartica vidljiva). Parsiranje i poredak su u
+`lib/challonge.ts`, zajednički s TV prikazom — tablica se mijenja samo tamo. Prekidač, turnir i vrijeme početka su u `src/config/eafc.json`
 (`active` → stavka „Turnir" u Headeru i `TurnirBanner` na naslovnici).
 
 TV prikaz obaju turnira je `components/ChallongeTv.astro`; `/turnir/pikado/tv`
@@ -526,9 +528,10 @@ i `/turnir/eafc/tv` predaju samo postavke (naslov, kotizacija, nagrade,
 (na Challongeu se upisuje `2-2,5-4`), bodovi su 3 / 2 / 1 / 0 (pobjeda,
 pobjeda na penale, poraz na penale, poraz), a poredak bodovi → međusobne
 utakmice → gol-razlika → golovi. Challonge takvo bodovanje ne zna, pa
-njegova tablica u iframeu broji samo pobjede — službena je ona na TV-u.
+njegova tablica broji samo pobjede — službena je naša (TV i stranica).
 Worker pušta turnire s popisa u varijabli `TOURNAMENT` (odvojeni zarezom), a
-stranica šalje `?t=<turnir>`; bez toga vraća prvi s popisa.
+stranica šalje `?t=<turnir>`; bez toga vraća prvi s popisa. Cache u Workeru
+je 60 s (5 min prije ždrijeba i nakon kraja), jer ga sad troše i mobiteli.
 
 `initTurnir` vraća `dispose` koji gasi pollanje Sheeta; komponenta ga zove na
 `astro:before-swap`, inače interval nastavi raditi nakon odlaska sa stranice.
