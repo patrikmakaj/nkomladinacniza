@@ -22,6 +22,15 @@ const FEE = 5; // € po igraču
 const MAX_PLAYERS = 16;
 const CONSOLES = 2;
 
+// Challonge u skupinama broji samo pobjede, pa je u skupini D za prvog uzeo
+// Bornu Kralja umjesto Filipa Tomca (po bodovima 7 : 6). Nositelji se nakon
+// skupina ne mogu mijenjati, pa su im na Challongeu zamijenjena imena da
+// eliminacija dobije prave parove. Ovdje se skupinama vraćaju prava imena.
+const GROUP_NAMES: Record<string, string> = {
+  "312176653": "Borna Kralj",
+  "312169793": "Filip Tomac",
+};
+
 const slug = config.tournament;
 const challongeUrl = `https://challonge.com/${slug}`;
 
@@ -122,6 +131,7 @@ const heroBtn =
         unit={["igrač", "igrača", "igrača"]}
         unitHead="Igrač"
         fee={FEE}
+        groupNames={GROUP_NAMES}
         pendingText={`Skupine i raspored pojavljuju se nakon ždrijeba, kad se u ${timeLabel} zatvore prijave.`}
       />
       <p class="text-xs text-[#64748B] mt-3">

@@ -22,9 +22,14 @@ interface Props {
   fee: number;
   /** Poruka dok ždrijeba još nema. */
   pendingText: string;
+  /**
+   * Imena za prikaz u skupinama, po Challongeovom id-u sudionika. Treba samo
+   * kad se sudionik na Challongeu preimenuje nakon skupina (vidi eafc.astro).
+   */
+  groupNames?: Record<string, string>;
 }
-const { slug, tvApi, sport, unit, unitHead, fee, pendingText } = Astro.props;
-const payload = { slug, tvApi, sport, unit, unitHead, fee, pendingText };
+const { slug, tvApi, sport, unit, unitHead, fee, pendingText, groupNames = {} } = Astro.props;
+const payload = { slug, tvApi, sport, unit, unitHead, fee, pendingText, groupNames };
 ---
 
 <script type="application/json" id="cl-config" set:html={JSON.stringify(payload)} />
@@ -93,7 +98,7 @@ const payload = { slug, tvApi, sport, unit, unitHead, fee, pendingText };
   import { pluralCroatian } from "../lib/croatian";
   import { esc, parse, phase, splitStages, standings, onPens, type M, type Row, type Sport } from "../lib/challonge";
 
-  type Cfg = { slug: string; tvApi: string; sport: Sport; unit: [string, string, string]; unitHead: string; fee: number; pendingText: string };
+  type Cfg = { slug: string; tvApi: string; sport: Sport; unit: [string, string, string]; unitHead: string; fee: number; pendingText: string; groupNames: Record<string, string> };
 
   const REFRESH_MS = 60_000;
   const $ = (id: string) => document.getElementById(id)!;
@@ -102,6 +107,8 @@ const payload = { slug, tvApi, sport, unit, unitHead, fee, pendingText };
   function render(json: any, cfg: Cfg) {
     const { t, people, byId, matches } = parse(json, cfg.sport);
     const name = (id: string | null) => (id ? byId.get(id)?.name ?? "?" : "čeka se");
+    // U skupinama: ime koje je igrač imao dok su se skupine igrale.
+    const gname = (id: string | null) => (id && cfg.groupNames?.[id]) || name(id);
     const foot = cfg.sport === "football";
     const { groups, ko } = splitStages(matches, people);
     const adv = Math.max(1, Number(t.group_stage_options?.participant_count_to_advance_per_group) || 2);
@@ -116,7 +123,7 @@ const payload = { slug, tvApi, sport, unit, unitHead, fee, pendingText };
     };
 
     /** Jedan meč: domaćin — rezultat — gost. `tag` = skupina / faza iznad. */
-    const mrow = (m: M, tag?: string) => {
+    const mrow = (m: M, tag?: string, nm: (id: string | null) => string = name) => {
       const fin = m.state === "complete";
       const sc = fin
         ? `<span class="sc">${m.sa ?? ""}:${m.sb ?? ""}${onPens(m) ? `<small>pen. ${m.pa}:${m.pb}</small>` : ""}</span>`
@@ -124,7 +131,7 @@ const payload = { slug, tvApi, sport, unit, unitHead, fee, pendingText };
         ? `<span class="sc lv">● IGRA SE</span>`
         : `<span class="sc vs">VS</span>`;
       const cls = (id: string | null) => (fin && id && m.winner === id ? "w" : "");
-      return `<div class="cl-m ${m.live ? "is-live" : ""}">${tag ? `<span class="cl-tag">${esc(tag)}</span>` : ""}<span class="a ${cls(m.a)}">${esc(name(m.a))}</span>${sc}<span class="b ${cls(m.b)}">${esc(name(m.b))}</span></div>`;
+      return `<div class="cl-m ${m.live ? "is-live" : ""}">${tag ? `<span class="cl-tag">${esc(tag)}</span>` : ""}<span class="a ${cls(m.a)}">${esc(nm(m.a))}</span>${sc}<span class="b ${cls(m.b)}">${esc(nm(m.b))}</span></div>`;
     };
 
     const html: string[] = [];
@@ -171,9 +178,9 @@ const payload = { slug, tvApi, sport, unit, unitHead, fee, pendingText };
         const ms = [...g.ms].sort((x, y) => x.order - y.order || x.round - y.round);
         return `<div class="cl-card"><div class="cl-h">Skupina ${g.name}<small>odigrano ${played} / ${g.ms.length}</small></div>
           <table><thead><tr>${head}</tr></thead><tbody>${rows
-            .map((r, i) => `<tr class="${i < adv ? "q" : ""} ${i === adv - 1 ? "cut" : ""}"><td class="n">${i + 1}</td><td class="p">${esc(name(r.id))}</td>${cells(r)}</tr>`)
+            .map((r, i) => `<tr class="${i < adv ? "q" : ""} ${i === adv - 1 ? "cut" : ""}"><td class="n">${i + 1}</td><td class="p">${esc(gname(r.id))}</td>${cells(r)}</tr>`)
             .join("")}</tbody></table>
-          <details data-g="${g.name}" ${wasOpen.has(g.name) ? "open" : ""}><summary>Utakmice (${g.ms.length})</summary>${ms.map((m) => mrow(m)).join("")}</details></div>`;
+          <details data-g="${g.name}" ${wasOpen.has(g.name) ? "open" : ""}><summary>Utakmice (${g.ms.length})</summary>${ms.map((m) => mrow(m, undefined, gname)).join("")}</details></div>`;
       });
       html.push(`<div class="cl-grid two">${cards.join("")}</div>`);
       if (foot)
