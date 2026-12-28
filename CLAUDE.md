@@ -416,7 +416,8 @@ src/
 │                              # PosterDownload (plakat 4:5 / story 9:16),
 │                              # RecentResults (+ traka forme), PlayerCard, StaffCard,
 │                              # MatchLineup, MatchEventsList, StatRanking, FacebookPost,
-│                              # LatestPostBlock, InstallPrompt, Logo, SchemaSportsTeam
+│                              # LatestPostBlock, InstallPrompt, Logo, SchemaSportsTeam,
+│                              # ChallongeTv (TV prikaz turnira s Challongea)
 │                              # AdventCard (privremena obavijest iznad sljedeće utakmice;
 │                              # sama nestane nakon datuma `UNTIL`)
 ├── lib/                       # url.ts · matches.ts · croatian.ts · facebook.ts · images.ts
@@ -513,6 +514,21 @@ Cloudflareu varijablu `TOURNAMENT`. Nakon turnira samo `active: false`.
 U repo ide samo ime para, bez e-maila i
 korisničkog imena iz prijave. Lokalno: Node `fetch` ne čita `HTTPS_PROXY`,
 pa u sandboxu treba `NODE_USE_ENV_PROXY=1`.
+
+**EA FC turnir (`pages/turnir/eafc.astro`)** ide istim putem kao pikado, ali
+bez scrapera: prijave su na licu mjesta, pa stranica ima samo Challonge iframe
+i pravila. Prekidač, turnir i vrijeme početka su u `src/config/eafc.json`
+(`active` → stavka „Turnir" u Headeru i `TurnirBanner` na naslovnici).
+
+TV prikaz obaju turnira je `components/ChallongeTv.astro`; `/turnir/pikado/tv`
+i `/turnir/eafc/tv` predaju samo postavke (naslov, kotizacija, nagrade,
+`sport`). Uz `sport="football"` prvi set je rezultat utakmice, a drugi penali
+(na Challongeu se upisuje `2-2,5-4`), bodovi su 3 / 2 / 1 / 0 (pobjeda,
+pobjeda na penale, poraz na penale, poraz), a poredak bodovi → međusobne
+utakmice → gol-razlika → golovi. Challonge takvo bodovanje ne zna, pa
+njegova tablica u iframeu broji samo pobjede — službena je ona na TV-u.
+Worker pušta turnire s popisa u varijabli `TOURNAMENT` (odvojeni zarezom), a
+stranica šalje `?t=<turnir>`; bez toga vraća prvi s popisa.
 
 `initTurnir` vraća `dispose` koji gasi pollanje Sheeta; komponenta ga zove na
 `astro:before-swap`, inače interval nastavi raditi nakon odlaska sa stranice.

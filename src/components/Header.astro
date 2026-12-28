@@ -2,6 +2,7 @@
 import Logo from "./Logo.astro";
 import { url } from "../lib/url";
 import pikadoConfig from "../config/pikado.json";
+import eafcConfig from "../config/eafc.json";
 
 type NavLink = { href: string; label: string };
 type NavItem = NavLink & { children?: NavLink[] };
@@ -15,6 +16,7 @@ const navItems: NavItem[] = [
   // Pikado turnir samo dok je `active` u src/config/pikado.json. Poslije
   // stranica ostaje na direktan link (rezultati), samo nije u izborniku.
   ...(pikadoConfig.active ? [{ href: "/turnir/pikado", label: "Turnir" }] : []),
+  ...(eafcConfig.active ? [{ href: "/turnir/eafc", label: "Turnir" }] : []),
   { href: "/momcad", label: "Momčad" },
   { href: "/mladje-kategorije", label: "Mlađe kategorije" },
   { href: "/galerija", label: "Galerija" },

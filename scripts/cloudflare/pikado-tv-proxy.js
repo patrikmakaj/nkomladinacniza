@@ -11,12 +11,15 @@
  *   2. Settings → Variables and Secrets:
  *        CHALLONGE_CLIENT_ID      (Secret)
  *        CHALLONGE_CLIENT_SECRET  (Secret)
- *        TOURNAMENT               (Text) npr. dsanizapikadoturnir2026
+ *        TOURNAMENT               (Text) npr. dsanizapikadoturnir2026,eafc2027dsanizabozic
  *   3. URL Workera (https://….workers.dev) upiši u src/config/pikado.json → "tvApi"
  *
- * Turnir je fiksan u varijabli, ne u zahtjevu — Worker se ne može koristiti za
- * čitanje drugih turnira. Odgovor se drži 30 s u cacheu, pa ni više otvorenih
- * TV-a ne troši više od ~2 zahtjeva u minuti (limit aplikacije: 500 mjesečno).
+ * Koji turnir: stranica šalje `?t=<turnir>`, ali Worker pušta samo turnire s
+ * popisa u varijabli TOURNAMENT (više njih odvojeno zarezom, npr.
+ * `dsanizapikadoturnir2026,eafc2027dsanizabozic`). Bez `?t=` ili s turnirom
+ * koji nije na popisu vraća prvi s popisa — Worker se ne može koristiti za
+ * čitanje tuđih turnira. Odgovor se drži 45 s u cacheu, pa ni više otvorenih
+ * TV-a ne troši više od ~80 zahtjeva na sat (limit aplikacije: 500 mjesečno).
  */
 
 let token = null;
@@ -51,7 +54,10 @@ export default {
     if (request.method === "OPTIONS") return new Response(null, { headers: CORS });
     if (request.method !== "GET") return new Response("Method not allowed", { status: 405, headers: CORS });
 
-    const slug = env.TOURNAMENT;
+    const allowed = String(env.TOURNAMENT ?? "").split(",").map((x) => x.trim()).filter(Boolean);
+    const asked = new URL(request.url).searchParams.get("t");
+    const slug = asked && allowed.includes(asked) ? asked : allowed[0];
+    if (!slug) return new Response(JSON.stringify({ error: "TOURNAMENT nije postavljen" }), { status: 500, headers: { ...CORS, "Content-Type": "application/json" } });
     const cache = caches.default;
     const key = new Request(`https://pikado-tv.cache/${encodeURIComponent(slug)}`);
     const hit = await cache.match(key);
@@ -73,7 +79,7 @@ export default {
       if (res.status === 401) token = null;
       const body = await res.text();
       if (!res.ok) return new Response(body, { status: res.status, headers: { ...CORS, "Content-Type": "application/json" } });
-      ctx.waitUntil(cache.put(key, new Response(body, { headers: { "Cache-Control": "max-age=30" } })));
+      ctx.waitUntil(cache.put(key, new Response(body, { headers: { "Cache-Control": "max-age=45" } })));
       return new Response(body, { headers: { ...CORS, "Content-Type": "application/json", "X-Cache": "miss" } });
     } catch (err) {
       return new Response(JSON.stringify({ error: String(err?.message ?? err) }), {

@@ -14,6 +14,7 @@ import TurnirBanner from "../components/TurnirBanner.astro";
 import AdventCard from "../components/AdventCard.astro";
 import pikado from "../data/pikado.json";
 import pikadoConfig from "../config/pikado.json";
+import eafcConfig from "../config/eafc.json";
 import hns from "../data/hns.json";
 import { url } from "../lib/url";
 import { pluralCroatian } from "../lib/croatian";
@@ -96,6 +97,19 @@ const pikadoStart = (() => {
   };
 })();
 
+// Najava EA FC turnira, dok je `active` u src/config/eafc.json; do 6 h nakon početka.
+const eafcStart = (() => {
+  if (!eafcConfig.active) return null;
+  const start = new Date(eafcConfig.startsAt);
+  const day = start.toLocaleDateString("hr-HR", { weekday: "long", timeZone: "Europe/Zagreb" });
+  const date = start.toLocaleDateString("hr-HR", { day: "numeric", month: "numeric", timeZone: "Europe/Zagreb" });
+  const time = start.toLocaleTimeString("hr-HR", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Zagreb" });
+  return {
+    label: `${day.charAt(0).toUpperCase()}${day.slice(1)} ${date} u ${time}`,
+    until: new Date(start.getTime() + 6 * 3600_000).toISOString(),
+  };
+})();
+
 /** "Danas još: Seniori u 18:00, u gostima kod NK Iskrica" — kasnije utakmice istog dana. */
 function alsoToday(item: HeroItem): string | null {
   const later = heroItems.filter(
@@ -132,6 +146,18 @@ function alsoToday(item: HeroItem): string | null {
         meta={`${pikadoStart.label} · Društveni dom u Nizi`}
         metaExtra="Parovi · kotizacija 15 € · prijave otvorene"
         until={pikadoStart.until}
+      />
+    )
+  }
+  {
+    eafcStart && (
+      <TurnirBanner
+        href={url("/turnir/eafc")}
+        kicker="DŠA Niza"
+        title="Božićni turnir u EA FC 27"
+        meta={`${eafcStart.label} · Društveni dom u Nizi`}
+        metaExtra="1 na 1 · kotizacija 5 € · prijave na licu mjesta"
+        until={eafcStart.until}
       />
     )
   }

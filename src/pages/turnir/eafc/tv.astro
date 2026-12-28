@@ -1,0 +1,24 @@
+---
+/**
+ * TV prikaz božićnog turnira u EA FC 27 — /turnir/eafc/tv. Sve radi
+ * ChallongeTv; ovdje su samo postavke (iste kao na /turnir/eafc).
+ */
+import ChallongeTv from "../../../components/ChallongeTv.astro";
+import config from "../../../config/eafc.json";
+---
+
+<ChallongeTv
+  title="Božićni turnir · EA FC 27"
+  subtitle="DŠA Niza · Društveni dom u Nizi · 1 na 1 · 2 × PS5"
+  pagePath="/turnir/eafc"
+  slug={config.tournament}
+  tvApi={config.tvApi?.trim() ?? ""}
+  sport="football"
+  fee={5}
+  prizes={[1]}
+  unit={["igrač", "igrača", "igrača"]}
+  unitHead="Igrač"
+  entrantsTitle="Prijavljeni igrači"
+  freeHint="prva slobodna konzola"
+  doneTitle="Pobjednik božićnog turnira u EA FC 27 · hvala svima!"
+/>

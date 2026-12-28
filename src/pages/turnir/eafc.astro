@@ -1,0 +1,243 @@
+---
+/**
+ * Božićni turnir u EA FC 27 (1 na 1) — DŠA Niza, Društveni dom u Nizi.
+ *
+ * Kao i pikado, vodi se na Challongeu: stranica ugrađuje njihov iframe, a TV
+ * prikaz je /turnir/eafc/tv (ChallongeTv). Prijave su na licu mjesta, pa nema
+ * scrapera ni popisa prijavljenih. Koji turnir i je li aktivan:
+ * src/config/eafc.json.
+ *
+ * Bodovanje u skupinama (3 / 2 / 1 / 0 s penalima) Challonge ne zna — službena
+ * tablica je ona na TV prikazu; Challongeova u iframeu može se razlikovati.
+ */
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { url } from "../../lib/url";
+import config from "../../config/eafc.json";
+
+const TITLE = "Božićni turnir u EA FC 27";
+const VENUE = "Društveni dom u Nizi";
+const FEE = 5; // € po igraču
+const MAX_PLAYERS = 16;
+const CONSOLES = 2;
+
+const slug = config.tournament;
+const challongeUrl = `https://challonge.com/${slug}`;
+const moduleUrl = `${challongeUrl}/module?show_standings=1`;
+
+const tz = "Europe/Zagreb";
+const startsAt = new Date(config.startsAt);
+const weekday = startsAt.toLocaleDateString("hr-HR", { weekday: "long", timeZone: tz });
+const dayLabel = startsAt.toLocaleDateString("hr-HR", { weekday: "long", day: "numeric", month: "long", timeZone: tz });
+const timeLabel = startsAt.toLocaleTimeString("hr-HR", { hour: "2-digit", minute: "2-digit", timeZone: tz });
+const shortDate = startsAt.toLocaleDateString("hr-HR", { day: "numeric", month: "numeric", timeZone: tz });
+
+const shareText = `${TITLE} — DŠA Niza, ${shortDate} u ${timeLabel}, ${VENUE}. 1 na 1, kotizacija ${FEE} €. Raspored i rezultati:`;
+
+const card = "bg-white rounded-lg shadow-md border border-[#C9D4E8] overflow-hidden";
+const cardHead = "px-5 py-3 text-white font-display uppercase tracking-wider text-sm flex flex-wrap items-center justify-between gap-2";
+const fact = "bg-white rounded-lg shadow-md border border-[#C9D4E8] p-4 text-center";
+const factLabel = "text-[11px] font-display uppercase tracking-wider text-[#64748B]";
+const factValue = "font-display font-bold text-xl md:text-2xl text-[#10275c]";
+const factNote = "text-xs text-[#64748B] mt-0.5";
+const h3 = "font-display font-bold text-[#10275c] uppercase tracking-wide mt-5 mb-1";
+const heroBtn =
+  "inline-flex items-center gap-1.5 px-3 py-2 sm:py-1.5 min-h-10 sm:min-h-0 bg-white/15 hover:bg-white/25 text-white text-xs font-display uppercase tracking-wider font-bold rounded transition border border-white/30";
+---
+
+{/* Jednokratni događaj — ne ide u tražilice (prefiks /turnir je izbačen iz
+    sitemapa u astro.config.mjs). */}
+<BaseLayout
+  title={TITLE}
+  description={`${TITLE} — DŠA Niza, ${VENUE}. 1 na 1 na PlayStationu 5: skupine, raspored i rezultati uživo.`}
+  noIndex
+>
+  <section
+    class="relative overflow-hidden py-12 md:py-16"
+    style="background:linear-gradient(135deg,#0b1c44 0%,#10275c 55%,#1e4fa0 100%)"
+  >
+    <div
+      class="absolute inset-0 opacity-10"
+      style="background:repeating-linear-gradient(45deg,transparent,transparent 30px,#ffffff 30px,#ffffff 31px)"
+    >
+    </div>
+    <div class="relative container-narrow">
+      <div class="flex items-center gap-3 mb-4 flex-wrap">
+        <img
+          src={url("/images/dsa-niza.png")}
+          alt="DŠA Niza"
+          width="80"
+          height="120"
+          class="h-20 md:h-24 w-auto drop-shadow-lg shrink-0"
+        />
+        <div
+          class="inline-flex items-center gap-2 px-3 py-1 bg-[#F6C500] text-[#10275c] text-xs font-display uppercase tracking-widest font-bold rounded-sm"
+        >
+          <span class="w-2 h-2 rounded-full bg-[#CF2130] animate-pulse"></span>
+          Rezultati uživo
+        </div>
+        <a href="#pravila" class={heroBtn}>📖 Pravila</a>
+        <button id="eafc-share" type="button" data-share-text={shareText} data-umami-event="eafc-podijeli" class={heroBtn}>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.7 10.7a3 3 0 100 2.6m0-2.6l6.6-3.4m-6.6 6l6.6 3.4M18 8a3 3 0 100-6 3 3 0 000 6zm0 14a3 3 0 100-6 3 3 0 000 6z" />
+          </svg>
+          <span id="eafc-share-text">Podijeli</span>
+        </button>
+      </div>
+      <h1 class="text-white text-4xl md:text-6xl font-bold leading-none mb-3 drop-shadow-lg">{TITLE}</h1>
+      <p class="text-white/90 text-base md:text-lg max-w-2xl">
+        DŠA Niza · {dayLabel} u {timeLabel} · {VENUE}
+      </p>
+    </div>
+  </section>
+
+  <div class="container-narrow py-8 md:py-10 flex flex-col gap-8">
+    <div class="grid gap-3 grid-cols-2 lg:grid-cols-4">
+      <div class={fact}>
+        <div class={factLabel}>Kada</div>
+        <div class={factValue}>{shortDate}</div>
+        <div class={factNote}>{weekday} u {timeLabel}</div>
+      </div>
+      <div class={fact}>
+        <div class={factLabel}>Gdje</div>
+        <div class={factValue}>Društveni dom</div>
+        <div class={factNote}>Niza</div>
+      </div>
+      <div class={fact}>
+        <div class={factLabel}>Kotizacija</div>
+        <div class={factValue}>{FEE} €</div>
+        <div class={factNote}>pobjednik nosi sve</div>
+      </div>
+      <div class={fact}>
+        <div class={factLabel}>Prijave</div>
+        <div class={factValue}>na licu mjesta</div>
+        <div class={factNote}>do {timeLabel}, najviše {MAX_PLAYERS} igrača</div>
+      </div>
+    </div>
+
+    <!-- SKUPINE I ELIMINACIJA (Challonge) -->
+    <section id="raspored" class:list={[card, "scroll-mt-24"]}>
+      <div class={cardHead} style="background:#10275c">
+        <span>Skupine, raspored i rezultati</span>
+        <button
+          id="eafc-refresh"
+          type="button"
+          class="text-xs font-display uppercase tracking-wider px-3 py-1.5 rounded bg-[#F6C500] text-[#10275c] font-bold hover:brightness-110 transition"
+          >Osvježi</button
+        >
+      </div>
+      <p class="px-5 pt-4 text-sm text-[#64748B]">
+        Skupine i raspored pojavljuju se nakon ždrijeba, kad se u {timeLabel} zatvore prijave. Poredak u skupinama
+        ovdje broji samo pobjede; službena tablica s bodovima (pobjeda 3, na penale 2 / 1) je na ekranu u domu.
+      </p>
+      <iframe
+        id="eafc-frame"
+        src={moduleUrl}
+        title={`${TITLE} — skupine i eliminacija`}
+        loading="lazy"
+        class="block w-full border-0"
+        style="height:min(1100px,85vh);min-height:600px"></iframe>
+      <p class="px-5 py-3 text-sm text-[#64748B] border-t border-[#C9D4E8]">
+        Ne vidi se dobro na mobitelu?{" "}
+        <a href={challongeUrl} class="text-[#1e4fa0] underline" target="_blank" rel="noopener">
+          Otvori turnir na Challongeu
+        </a>
+      </p>
+    </section>
+
+    <!-- PRAVILA -->
+    <section
+      id="pravila"
+      class="bg-white rounded-lg shadow-md border border-[#C9D4E8] p-5 md:p-6 text-[#334155] scroll-mt-24"
+    >
+      <h2 class="font-display font-bold text-[#10275c] uppercase tracking-wide text-2xl">Pravila</h2>
+      <p class="text-[#64748B]">{TITLE} · DŠA Niza · {VENUE}</p>
+
+      <h3 class={h3}>1. Prijave i kotizacija</h3>
+      <ul class="list-disc pl-5 space-y-1">
+        <li>Igra se <strong>1 na 1</strong>, na {CONSOLES} konzole PlayStation 5.</li>
+        <li>Igrati mogu <strong>svi mještani Nize i igrači kluba</strong>, bez dobne granice.</li>
+        <li>
+          Prijave su <strong>na licu mjesta, do {timeLabel}</strong>. Unaprijed se ne treba javljati. Mjesta ima za
+          najviše <strong>{MAX_PLAYERS} igrača</strong>.
+        </li>
+        <li>Kotizacija je <strong>{FEE} €</strong> i plaća se pri prijavi.</li>
+      </ul>
+
+      <h3 class={h3}>2. Izbor kluba i postavke</h3>
+      <ul class="list-disc pl-5 space-y-1">
+        <li>Igraju se <strong>samo klubovi</strong>, bez timova legendi i All-Star momčadi.</li>
+        <li>Klub se bira prije svake utakmice. Oba igrača smiju uzeti isti klub.</li>
+        <li>Brzina igre je normalna, kontrole po izboru igrača. Kontroleri su osigurani, a tko želi može donijeti svoj.</li>
+        <li>Pauza samo kad je lopta izvan igre, najviše tri po igraču po utakmici.</li>
+      </ul>
+
+      <h3 class={h3}>3. Skupine</h3>
+      <ul class="list-disc pl-5 space-y-1">
+        <li>Skupine se izvlače na licu mjesta, nakon zatvaranja prijava. Igra <strong>svatko sa svakim</strong>.</li>
+        <li>Utakmice traju <strong>2 × 4 minute</strong>. Kod neriješenog se <strong>odmah izvode penali</strong>.</li>
+        <li>
+          Bodovi: pobjeda <strong>3</strong>, pobjeda na penale <strong>2</strong>, poraz na penale <strong>1</strong>,
+          poraz <strong>0</strong>.
+        </li>
+        <li>Kod jednakih bodova odlučuju međusobne utakmice, zatim gol-razlika, zatim postignuti golovi.</li>
+        <li>Broj skupina i broj igrača koji prolaze dalje ovise o broju prijavljenih.</li>
+      </ul>
+
+      <h3 class={h3}>4. Eliminacija</h3>
+      <ul class="list-disc pl-5 space-y-1">
+        <li>Utakmice traju <strong>2 × 6 minuta</strong>. Tko izgubi, ispada.</li>
+        <li>Kod neriješenog idu <strong>produžeci, pa penali</strong>.</li>
+      </ul>
+
+      <h3 class={h3}>5. Nagrada</h3>
+      <ul class="list-disc pl-5 space-y-1">
+        <li><strong>Pobjednik osvaja cijeli nagradni fond</strong> (sve uplaćene kotizacije).</li>
+      </ul>
+
+      <h3 class={h3}>6. Ostalo</h3>
+      <ul class="list-disc pl-5 space-y-1">
+        <li>Igrač koji se ne pojavi <strong>5 minuta</strong> nakon prozivke gubi 3:0.</li>
+        <li>Ako se igra sruši ili nestane struje, nastavlja se s istim rezultatom i preostalim vremenom.</li>
+        <li>Očekuje se sportsko ponašanje. Organizator (DŠA Niza) zadržava pravo izmjene rasporeda i pravila prije početka.</li>
+      </ul>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  function setup() {
+    // Challongeov iframe se sam ne osvježava — gumb ga ponovo učita.
+    const refresh = document.getElementById("eafc-refresh");
+    const frame = document.getElementById("eafc-frame") as HTMLIFrameElement | null;
+    if (refresh && frame) {
+      refresh.addEventListener("click", () => {
+        frame.src = frame.src;
+      });
+    }
+
+    // Podijeli: izbornik dijeljenja na mobitelu, inače kopiraj link.
+    const share = document.getElementById("eafc-share");
+    const label = document.getElementById("eafc-share-text");
+    if (!share || !label) return;
+    share.addEventListener("click", async () => {
+      const link = location.href.split("#")[0];
+      const text = share.dataset.shareText ?? document.title;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: document.title, text, url: link });
+        } catch {
+          // korisnik je odustao — ništa
+        }
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(link);
+        label.textContent = "Link kopiran";
+        setTimeout(() => (label.textContent = "Podijeli"), 2000);
+      } catch {
+        prompt("Kopiraj link:", link);
+      }
+    });
+  }
+  document.addEventListener("astro:page-load", setup);
+</script>
