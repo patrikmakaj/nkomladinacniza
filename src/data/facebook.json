@@ -1,8 +1,22 @@
 {
-  "lastUpdated": "2026-12-27T16:27:44.424Z",
+  "lastUpdated": "2027-01-01T02:23:34.021Z",
   "enabled": true,
   "pageId": "55401829691",
   "posts": [
+    {
+      "id": "55401829691_1820287533437072",
+      "message": "",
+      "createdAt": "2026-12-31T23:18:18+0000",
+      "permalink": "https://www.facebook.com/1551452460320582/posts/1820287533437072",
+      "images": [
+        {
+          "src": "/images/facebook/55401829691_1820287533437072.jpg",
+          "thumb": "/images/facebook/55401829691_1820287533437072.webp",
+          "width": 700,
+          "height": 933
+        }
+      ]
+    },
     {
       "id": "55401829691_1814802180652274",
       "message": "Već nekoliko godina za polnoćku ministriraju dečki koji su to radili redovito dok su bili još puno mlađi. Sada su svi članovi naše seniorske ekipe i nadamo se da će ovu tradiciju održati. Dečkima kapa do poda! ifo",
@@ -370,20 +384,6 @@
         {
           "src": "/images/facebook/55401829691_1719197040212789.jpg",
           "thumb": "/images/facebook/55401829691_1719197040212789.webp",
-          "width": 700,
-          "height": 875
-        }
-      ]
-    },
-    {
-      "id": "55401829691_1714026970729796",
-      "message": "Seniori remizirali u Šaptinovcima.\nNašem klubu se ovih dana priključio Anto Kostreš koji je u Šapsu upisao prvi nastup. Želimo mu puno sreće i što manje ozljeda! \nPočetnici poraženi doma od Šipovca.",
-      "createdAt": "2026-10-04T09:36:30+0000",
-      "permalink": "https://www.facebook.com/1551452460320582/posts/1714026970729796",
-      "images": [
-        {
-          "src": "/images/facebook/55401829691_1714026970729796.jpg",
-          "thumb": "/images/facebook/55401829691_1714026970729796.webp",
           "width": 700,
           "height": 875
         }
