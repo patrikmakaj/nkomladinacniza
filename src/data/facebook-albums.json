@@ -1,10 +1,11 @@
 {
-  "lastUpdated": "2027-01-01T02:24:45.687Z",
+  "lastUpdated": "2027-01-01T18:06:17.577Z",
   "enabled": true,
   "pageId": "55401829691",
   "photosPerYear": 200,
-  "totalOnFacebook": 7608,
+  "totalOnFacebook": 7611,
   "years": [
+    "2027",
     "2026",
     "2025",
     "2024",
@@ -29,11 +30,38 @@
       "id": "482830940516078",
       "name": "Preneseno s mobitela",
       "createdAt": "2022-08-31T22:19:54+0000",
-      "updatedAt": "2026-12-31T23:18:18+0000",
+      "updatedAt": "2027-01-01T13:36:30+0000",
       "permalink": "https://www.facebook.com/album.php?fbid=482830940516078&id=1551452460320582&aid=1073741828",
       "cover": "/images/facebook-albums/482830940516078/cover.jpg",
-      "count": 4679,
+      "count": 4682,
       "photos": [
+        {
+          "id": "1821091430023349",
+          "src": "/images/facebook-albums/482830940516078/1821091430023349.jpg",
+          "thumb": "/images/facebook-albums/482830940516078/1821091430023349.webp",
+          "width": 500,
+          "height": 888,
+          "caption": "",
+          "createdAt": "2027-01-01T13:36:30+0000"
+        },
+        {
+          "id": "1821091363356689",
+          "src": "/images/facebook-albums/482830940516078/1821091363356689.jpg",
+          "thumb": "/images/facebook-albums/482830940516078/1821091363356689.webp",
+          "width": 500,
+          "height": 281,
+          "caption": "",
+          "createdAt": "2027-01-01T13:36:30+0000"
+        },
+        {
+          "id": "1821091296690029",
+          "src": "/images/facebook-albums/482830940516078/1821091296690029.jpg",
+          "thumb": "/images/facebook-albums/482830940516078/1821091296690029.webp",
+          "width": 500,
+          "height": 888,
+          "caption": "",
+          "createdAt": "2027-01-01T13:36:30+0000"
+        },
         {
           "id": "1820287476770411",
           "src": "/images/facebook-albums/482830940516078/1820287476770411.jpg",
